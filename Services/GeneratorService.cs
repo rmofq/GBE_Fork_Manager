@@ -75,14 +75,15 @@ public static class GeneratorService
 
     public static bool Validate(string path) => !string.IsNullOrWhiteSpace(path) && File.Exists(path);
 
-    public static void WriteInput(string text)
+    public static bool WriteInput(string text)
     {
-        if (_inputHandle == IntPtr.Zero) return;
+        if (_inputHandle == IntPtr.Zero) return false;
         if (!text.EndsWith("\n")) text += "\r\n";
         var bytes = Encoding.UTF8.GetBytes(text);
-        WriteFile(_inputHandle, bytes, (uint)bytes.Length, out _, IntPtr.Zero);
-    }
+        bool ok = WriteFile(_inputHandle, bytes, (uint)bytes.Length, out uint written, IntPtr.Zero);
+        return ok && written == bytes.Length;
 
+    }
     public static async Task<int> RunAsync(string exePath, string appId, Action<string> onOutput, Action<string> onError, CancellationToken ct = default)
     {
         var sa = new SECURITY_ATTRIBUTES { nLength = Marshal.SizeOf<SECURITY_ATTRIBUTES>(), bInheritHandle = true };
@@ -133,11 +134,6 @@ public static class GeneratorService
             var buffer = new byte[4096];
             while (true)
             {
-                if (ct.IsCancellationRequested)
-                {
-                    try { TerminateProcess(pi.hProcess, 1); } catch { }
-                    break;
-                }
                 bool ok = ReadFile(hOutRead, buffer, (uint)buffer.Length, out uint read, IntPtr.Zero);
                 if (!ok || read == 0) break;
                 var text = Encoding.UTF8.GetString(buffer, 0, (int)read);
@@ -170,3 +166,5 @@ public static class GeneratorService
         return exitCode;
     }
 }
+
+

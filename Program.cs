@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Runtime.InteropServices;
-using System.Threading;
+using System.Reflection;
 using System.Windows.Forms;
 using GBE_Fork_Manager;
 
@@ -36,9 +36,18 @@ internal static class Program
             return;
         }
 
+        if (args.Contains("--screenshots"))
+        {
+            var form = new MainForm();
+            form.CaptureAll("screenshots");
+            return;
+        }
         ApplicationConfiguration.Initialize();
         Application.Run(new MainForm());
 
         _mutex.ReleaseMutex();
     }
 }
+
+
+

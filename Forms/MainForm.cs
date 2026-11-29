@@ -1,4 +1,6 @@
-﻿using System.Windows.Forms;
+﻿using System;
+using System.IO;
+using System.Windows.Forms;
 using GBE_Fork_Manager.Controls;
 using GBE_Fork_Manager.Forms;
 
@@ -35,12 +37,13 @@ public class MainForm : Form
 
     private void RegisterPages()
     {
-        _pages["Dashboard"] = new global::GBE_Fork_Manager.Forms.DashboardForm();
-        _pages["Game Configuration"] = new GBE_Fork_Manager.Forms.GameConfigurationForm();
-        _pages["Generator"] = new GBE_Fork_Manager.Forms.GeneratorForm();
-        _pages["History"] = new GBE_Fork_Manager.Forms.HistoryForm();
-        _pages["Settings"] = new GBE_Fork_Manager.Forms.SettingsForm();
-        _pages["About"] = new GBE_Fork_Manager.Forms.AboutForm();
+        _pages["Dashboard"] = new DashboardForm();
+        _pages["Game Configuration"] = new GameConfigurationForm();
+        _pages["Generator"] = new GeneratorForm();
+        _pages["Apply Changes"] = new ApplyChangesForm();
+        _pages["History"] = new HistoryForm();
+        _pages["Settings"] = new SettingsForm();
+        _pages["About"] = new AboutForm();
         foreach (var p in _pages.Values)
         {
             p.TopLevel = false;
@@ -61,9 +64,83 @@ public class MainForm : Form
         }
         _currentPage = page;
         _content.Controls.Add(page);
-        page.Show();
+        try { page.Show(); } catch (Exception ex) { MessageBox.Show(ex.ToString(), "Page Error", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         page.BringToFront();
+        page.Refresh();
+        _content.Refresh();
+    }
+
+    public void CaptureAll(string outDir)
+    {
+        Directory.CreateDirectory(outDir);
+        Visible = true;
+        WindowState = FormWindowState.Normal;
+        Location = new Point(0, 0);
+        TopMost = true;
+        Activate();
+        BringToFront();
+        Application.DoEvents();
+        Thread.Sleep(500);
+
+        foreach (var key in _pages.Keys)
+        {
+            ShowPage(key);
+            Application.DoEvents();
+            Thread.Sleep(500);
+            using var bmp = new Bitmap(Width, Height);
+            using (var g = Graphics.FromImage(bmp)) g.CopyFromScreen(Location, Point.Empty, new Size(Width, Height));
+            bmp.Save(Path.Combine(outDir, key.Replace(" ", "_") + ".png"));
+        }
+        try
+        {
+            var normal = new SteamDbSearchDialog("booster");
+            normal.Show(this);
+            normal.TopMost = true;
+            normal.Activate();
+            normal.BringToFront();
+            Application.DoEvents();
+            Thread.Sleep(2000);
+            using (var bmp = new Bitmap(normal.Width, normal.Height))
+            {
+                using (var g = Graphics.FromImage(bmp)) g.CopyFromScreen(normal.Location, Point.Empty, new Size(normal.Width, normal.Height));
+                bmp.Save(Path.Combine(outDir, "Search_Steam_Games_Normal.png"));
+            }
+            normal.Close();
+        }
+        catch { }
+        try
+        {
+            var single = new SteamDbSearchDialog("Booster Pack Heroes");
+            single.Show(this);
+            single.TopMost = true;
+            single.Activate();
+            single.BringToFront();
+            Application.DoEvents();
+            Thread.Sleep(2000);
+            using (var bmp = new Bitmap(single.Width, single.Height))
+            {
+                using (var g = Graphics.FromImage(bmp)) g.CopyFromScreen(single.Location, Point.Empty, new Size(single.Width, single.Height));
+                bmp.Save(Path.Combine(outDir, "Search_Steam_Games_Single.png"));
+            }
+            single.Close();
+        }
+        catch { }
+        try
+        {
+            var dbg = new DebugWindow();
+            dbg.Show(this);
+            dbg.TopMost = true;
+            dbg.Activate();
+            dbg.BringToFront();
+            Application.DoEvents();
+            Thread.Sleep(500);
+            using (var bmp = new Bitmap(dbg.Width, dbg.Height))
+            {
+                using (var g = Graphics.FromImage(bmp)) g.CopyFromScreen(dbg.Location, Point.Empty, new Size(dbg.Width, dbg.Height));
+                bmp.Save(Path.Combine(outDir, "Debug_Tools.png"));
+            }
+            dbg.Close();
+        }
+        catch { }
     }
 }
-
-

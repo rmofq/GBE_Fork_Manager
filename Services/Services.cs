@@ -101,4 +101,28 @@ public static class SteamDbSearchService
         catch { }
         return results;
     }
+
+    public static async Task<SteamDbResult?> LookupAsync(string appId, CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(appId)) return null;
+        try
+        {
+            var url = $"https://store.steampowered.com/api/appdetails?appids={appId}&l=english";
+            var json = await Http.GetStringAsync(url, ct);
+            using var doc = JsonDocument.Parse(json);
+            if (doc.RootElement.TryGetProperty(appId, out var entry) && entry.TryGetProperty("success", out var succ) && succ.GetBoolean())
+            {
+                if (entry.TryGetProperty("data", out var data) && data.TryGetProperty("name", out var nameProp))
+                {
+                    var name = nameProp.GetString() ?? "";
+                    var img = data.TryGetProperty("header_image", out var hi) ? hi.GetString() ?? "" : "";
+                    return new SteamDbResult { Name = name, AppId = appId, ImageUrl = img };
+                }
+            }
+        }
+        catch { }
+        return null;
+    }
 }
+
+

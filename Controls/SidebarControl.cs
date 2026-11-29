@@ -17,13 +17,12 @@ public class SidebarControl : UserControl
         Dock = DockStyle.Fill;
         Width = 280;
 
-        var logo = new Label
+        var logo = new PictureBox
         {
-            Text = "\u2699",
-            Font = new Font("Segoe UI", 22f, FontStyle.Bold),
-            ForeColor = Theme.Accent,
+            Image = AppIcon.LoadImage(),
+            SizeMode = PictureBoxSizeMode.Zoom,
             Location = new Point(16, 12),
-            AutoSize = true
+            Size = new Size(32, 32)
         };
         Controls.Add(logo);
 
@@ -106,4 +105,3 @@ public class SidebarControl : UserControl
 
     public void Select(string key) => SetActive(key);
 }
-

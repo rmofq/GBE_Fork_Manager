@@ -73,7 +73,7 @@ public class GameConfigurationForm : Form
         if (ofd.ShowDialog(this) == DialogResult.OK) HandleDll(ofd.FileName);
     }
 
-    private void HandleDll(string path)
+    private async void HandleDll(string path)
     {
         if (!FileSystemService.IsValidDll(path))
         {
@@ -92,6 +92,33 @@ public class GameConfigurationForm : Form
         if (!string.IsNullOrEmpty(appId)) game.AppId = appId;
         if (!string.IsNullOrEmpty(name)) game.GameName = name;
         game.DetectionConfidence = conf;
+        if (!string.IsNullOrEmpty(game.AppId))
+        {
+            var lookup = await SteamDbSearchService.LookupAsync(game.AppId);
+            var single = lookup ?? new SteamDbResult { Name = game.GameName, AppId = game.AppId };
+            using (var dlg = new SteamDbSearchDialog(single))
+            {
+                if (dlg.ShowDialog(this) == DialogResult.OK && dlg.Selected != null)
+                {
+                    game.GameName = dlg.Selected.Name;
+                    game.AppId = dlg.Selected.AppId;
+                    RefreshFromState();
+                    AppState.Navigate("Generator");
+                    return;
+                }
+            }
+            using (var dlg2 = new SteamDbSearchDialog(game.GameName))
+            {
+                if (dlg2.ShowDialog(this) == DialogResult.OK && dlg2.Selected != null)
+                {
+                    game.GameName = dlg2.Selected.Name;
+                    game.AppId = dlg2.Selected.AppId;
+                    RefreshFromState();
+                    AppState.Navigate("Generator");
+                    return;
+                }
+            }
+        }
         RefreshFromState();
     }
 
