@@ -13,16 +13,6 @@ public class DashboardForm : Form
     }
 }
 
-public class GeneratorForm : Form
-{
-    public GeneratorForm()
-    {
-        BackColor = Theme.Background;
-        var title = new Label { Text = "Generator", Font = Theme.TitleFont, ForeColor = Theme.PrimaryText, AutoSize = true, Location = new Point(24, 20) };
-        Controls.Add(title);
-    }
-}
-
 public class HistoryForm : Form
 {
     public HistoryForm()
@@ -49,6 +39,16 @@ public class AboutForm : Form
     {
         BackColor = Theme.Background;
         var title = new Label { Text = "About", Font = Theme.TitleFont, ForeColor = Theme.PrimaryText, AutoSize = true, Location = new Point(24, 20) };
+        Controls.Add(title);
+    }
+}
+
+public class ApplyChangesForm : Form
+{
+    public ApplyChangesForm()
+    {
+        BackColor = Theme.Background;
+        var title = new Label { Text = "Apply Changes", Font = Theme.TitleFont, ForeColor = Theme.PrimaryText, AutoSize = true, Location = new Point(24, 20) };
         Controls.Add(title);
     }
 }

@@ -35,12 +35,12 @@ public class MainForm : Form
 
     private void RegisterPages()
     {
-        _pages["Dashboard"] = new DashboardForm();
-        _pages["Game Configuration"] = new GameConfigurationForm();
-        _pages["Generator"] = new GeneratorForm();
-        _pages["History"] = new HistoryForm();
-        _pages["Settings"] = new SettingsForm();
-        _pages["About"] = new AboutForm();
+        _pages["Dashboard"] = new global::GBE_Fork_Manager.Forms.DashboardForm();
+        _pages["Game Configuration"] = new GBE_Fork_Manager.Forms.GameConfigurationForm();
+        _pages["Generator"] = new GBE_Fork_Manager.Forms.GeneratorForm();
+        _pages["History"] = new GBE_Fork_Manager.Forms.HistoryForm();
+        _pages["Settings"] = new GBE_Fork_Manager.Forms.SettingsForm();
+        _pages["About"] = new GBE_Fork_Manager.Forms.AboutForm();
         foreach (var p in _pages.Values)
         {
             p.TopLevel = false;
@@ -65,3 +65,4 @@ public class MainForm : Form
         page.BringToFront();
     }
 }
+
