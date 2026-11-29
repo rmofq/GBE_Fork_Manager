@@ -6,6 +6,16 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>Resources\hydra-achievement-trophy.ico</ApplicationIcon>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\hydra-achievement-trophy.ico" LogicalName="GBE_Fork_Manager.app.ico" />
+    <EmbeddedResource Include="Resources\hydra-achievement-trophy.png" LogicalName="GBE_Fork_Manager.logo.png" />
+    <EmbeddedResource Include="Resources\\copy_icon_192.png" LogicalName="GBE_Fork_Manager.copy.png" />
+    <EmbeddedResource Include="Resources\\undo_icon_192.png" LogicalName="GBE_Fork_Manager.undo.png" />
+    <EmbeddedResource Include="Resources\JetBrainsMono-Regular.ttf" LogicalName="GBE_Fork_Manager.JetBrainsMono-Regular.ttf" />
+  </ItemGroup>
+
 </Project>
+

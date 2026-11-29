@@ -70,11 +70,9 @@ public class ModernButton : Control, IButtonControl
             int iy = (Height - ih) / 2;
             using var ia = new ImageAttributes();
             ia.SetWrapMode(WrapMode.TileFlipXY);
-            var dest = new Rectangle(ix, iy, iw, ih);
             e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
             e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
-            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-            e.Graphics.DrawImage(ButtonImage, dest, 0, 0, ButtonImage.Width, ButtonImage.Height, GraphicsUnit.Pixel, ia);
+            e.Graphics.DrawImage(ButtonImage, new Rectangle(ix, iy, iw, ih), 0, 0, ButtonImage.Width, ButtonImage.Height, GraphicsUnit.Pixel, ia);
             imgOffset = ix + iw + 6;
         }
 

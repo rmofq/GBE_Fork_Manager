@@ -10,14 +10,14 @@ namespace GBE_Fork_Manager.Forms;
 
 public class ApplyChangesForm : Form
 {
-    private readonly TextBox _steamSettingsBox;
-    private readonly TextBox _dllBox;
-    private readonly TextBox _targetDllBox;
-    private readonly ModernButton _browseSsBtn;
-    private readonly ModernButton _browseDllBtn;
-    private readonly ModernButton _browseTargetBtn;
-    private readonly ModernButton _applyBtn;
-    private readonly ModernButton _undoBtn;
+    private readonly TextBox _steamSettingsBox = new();
+    private readonly TextBox _dllBox = new();
+    private readonly TextBox _targetDllBox = new();
+    private readonly ModernButton _browseSsBtn = new() { Text = "Browse", Size = new Size(90, 27), IsPrimary = false };
+    private readonly ModernButton _browseDllBtn = new() { Text = "Browse", Size = new Size(90, 27), IsPrimary = false };
+    private readonly ModernButton _browseTargetBtn = new() { Text = "Browse", Size = new Size(90, 27), IsPrimary = false };
+    private readonly ModernButton _applyBtn = new() { Text = "Copy", Size = new Size(120, 44), IsPrimary = false };
+    private readonly ModernButton _undoBtn = new() { Text = "Undo", Size = new Size(120, 44), IsPrimary = false, Enabled = false };
     private string _steamSettingsPath = string.Empty;
     private string _dllPath = string.Empty;
     private string _targetDllPath = string.Empty;
@@ -27,30 +27,30 @@ public class ApplyChangesForm : Form
         BackColor = Theme.Background;
         Padding = new Padding(24);
 
-        var title = new Label { Text = "Apply Changes", Font = Theme.TitleFont, ForeColor = Theme.PrimaryText, AutoSize = true, Location = new Point(24, 20), Anchor = AnchorStyles.Top | AnchorStyles.Left };
+        var title = new Label { Text = "Apply Changes", Font = Theme.TitleFont, ForeColor = Theme.PrimaryText, AutoSize = true, Location = new Point(24, 20) };
         Controls.Add(title);
 
-        var note = new Label
-        {
-            Text = "Copy the generated steam_settings folder and selected emulator DLL to the target game directory. A backup of the original game DLL is kept.",
-            Font = Theme.SmallFont,
-            ForeColor = Theme.SecondaryText,
-            Location = new Point(24, 72),
-            AutoSize = true,
-            MaximumSize = new Size(900, 0),
-            Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
-        };
+        var note = new Label { Text = "Copy generated steam_settings and emulator DLL to game directory.", Font = Theme.SmallFont, ForeColor = Theme.SecondaryText, Location = new Point(24, 72), AutoSize = true, MaximumSize = new Size(900, 0) };
         Controls.Add(note);
 
-        var leftCard = new RoundedPanel { Location = new Point(24, 124), Size = new Size(391, 176), FillColor = Theme.Card, Anchor = AnchorStyles.Top | AnchorStyles.Left };
+        var leftCard = new RoundedPanel { Location = new Point(24, 124), Size = new Size(391, 176), FillColor = Theme.Card };
         var leftTitle = new Label { Text = "Needed Files", Font = new Font(Theme.BodyFont.FontFamily, 12f, FontStyle.Bold), ForeColor = Theme.PrimaryText, Location = new Point(16, 16), AutoSize = true };
         var lblSs = new Label { Text = "steam_settings folder:", Font = Theme.SmallFont, ForeColor = Theme.SecondaryText, Location = new Point(16, 48), AutoSize = true };
-        _steamSettingsBox = new TextBox { Location = new Point(16, 70), Size = new Size(255, 27), BackColor = Theme.SecondaryPanel, ForeColor = Theme.PrimaryText, BorderStyle = BorderStyle.FixedSingle, ReadOnly = true };
-        _browseSsBtn = new ModernButton { Text = "Browse", Location = new Point(279, 70), Size = new Size(96, 27), IsPrimary = false };
+        _steamSettingsBox.Location = new Point(16, 70);
+        _steamSettingsBox.Size = new Size(255, 27);
+        _steamSettingsBox.BackColor = Theme.SecondaryPanel;
+        _steamSettingsBox.ForeColor = Theme.PrimaryText;
+        _steamSettingsBox.BorderStyle = BorderStyle.FixedSingle;
+        _steamSettingsBox.ReadOnly = true;
+        _browseSsBtn.Location = new Point(279, 70);
         _browseSsBtn.Click += (s, e) => BrowseSteamSettings();
         var lblDll = new Label { Text = "Emulator DLL:", Font = Theme.SmallFont, ForeColor = Theme.SecondaryText, Location = new Point(16, 108), AutoSize = true };
-        _dllBox = new TextBox { Location = new Point(16, 130), Size = new Size(255, 27), BackColor = Theme.SecondaryPanel, ForeColor = Theme.PrimaryText, BorderStyle = BorderStyle.FixedSingle };
-        _browseDllBtn = new ModernButton { Text = "Browse", Location = new Point(279, 130), Size = new Size(96, 27), IsPrimary = false };
+        _dllBox.Location = new Point(16, 130);
+        _dllBox.Size = new Size(255, 27);
+        _dllBox.BackColor = Theme.SecondaryPanel;
+        _dllBox.ForeColor = Theme.PrimaryText;
+        _dllBox.BorderStyle = BorderStyle.FixedSingle;
+        _browseDllBtn.Location = new Point(279, 130);
         _browseDllBtn.Click += (s, e) => BrowseDll();
         leftCard.Controls.Add(leftTitle);
         leftCard.Controls.Add(lblSs);
@@ -61,11 +61,16 @@ public class ApplyChangesForm : Form
         leftCard.Controls.Add(_browseDllBtn);
         Controls.Add(leftCard);
 
-        var rightCard = new RoundedPanel { Location = new Point(567, 124), Size = new Size(391, 176), FillColor = Theme.Card, Anchor = AnchorStyles.Top | AnchorStyles.Left };
+        var rightCard = new RoundedPanel { Location = new Point(567, 124), Size = new Size(391, 176), FillColor = Theme.Card };
         var rightTitle = new Label { Text = "Target Directory", Font = new Font(Theme.BodyFont.FontFamily, 12f, FontStyle.Bold), ForeColor = Theme.PrimaryText, Location = new Point(16, 16), AutoSize = true };
         var lblDll2 = new Label { Text = "Original game DLL:", Font = Theme.SmallFont, ForeColor = Theme.SecondaryText, Location = new Point(16, 48), AutoSize = true };
-        _targetDllBox = new TextBox { Location = new Point(16, 70), Size = new Size(255, 27), BackColor = Theme.SecondaryPanel, ForeColor = Theme.PrimaryText, BorderStyle = BorderStyle.FixedSingle, ReadOnly = true };
-        _browseTargetBtn = new ModernButton { Text = "Browse", Location = new Point(279, 70), Size = new Size(96, 27), IsPrimary = false };
+        _targetDllBox.Location = new Point(16, 70);
+        _targetDllBox.Size = new Size(255, 27);
+        _targetDllBox.BackColor = Theme.SecondaryPanel;
+        _targetDllBox.ForeColor = Theme.PrimaryText;
+        _targetDllBox.BorderStyle = BorderStyle.FixedSingle;
+        _targetDllBox.ReadOnly = true;
+        _browseTargetBtn.Location = new Point(279, 70);
         _browseTargetBtn.Click += (s, e) => BrowseTargetDll();
         rightCard.Controls.Add(rightTitle);
         rightCard.Controls.Add(lblDll2);
@@ -73,19 +78,17 @@ public class ApplyChangesForm : Form
         rightCard.Controls.Add(_browseTargetBtn);
         Controls.Add(rightCard);
 
-        _applyBtn = new ModernButton { Text = "Copy", Location = new Point(431, 162), Size = new Size(120, 44), IsPrimary = false, ButtonImage = LoadImage("GBE_Fork_Manager.copy_icon.png"), ImageSize = 28, Anchor = AnchorStyles.Top | AnchorStyles.Left };
+        _applyBtn.Location = new Point(431, 162);
         _applyBtn.Click += (s, e) => Apply();
         Controls.Add(_applyBtn);
 
-        _undoBtn = new ModernButton { Text = "Undo", Location = new Point(431, 218), Size = new Size(120, 44), IsPrimary = false, ButtonImage = LoadImage("GBE_Fork_Manager.undo_icon.png"), ImageSize = 28, Anchor = AnchorStyles.Top | AnchorStyles.Left, Enabled = false };
+        _undoBtn.Location = new Point(431, 218);
+        _undoBtn.Enabled = false;
         _undoBtn.Click += (s, e) => Undo();
         Controls.Add(_undoBtn);
 
-        _applyBtn.BringToFront();
-        _undoBtn.BringToFront();
 
-        RefreshPaths();
-        VisibleChanged += (s, e) => { if (Visible) RefreshPaths(); };
+
     }
 
     private void RefreshPaths()
@@ -98,6 +101,10 @@ public class ApplyChangesForm : Form
         _steamSettingsPath = Directory.Exists(outDir) ? outDir : string.Empty;
         _steamSettingsBox.Text = string.IsNullOrEmpty(_steamSettingsPath) ? string.Empty : Path.GetFileName(_steamSettingsPath);
     }
+
+
+
+
 
     private void BrowseSteamSettings()
     {
@@ -131,14 +138,12 @@ public class ApplyChangesForm : Form
         {
             MessageBox.Show(this, "Select a valid emulator DLL matching the game DLL. Use Browse.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             _dllBox.Focus();
-            _dllBox.BackColor = Theme.Warning;
             return;
         }
         if (!string.Equals(Path.GetFileName(_dllPath), Path.GetFileName(_targetDllPath), StringComparison.OrdinalIgnoreCase))
         {
-            MessageBox.Show(this, "Selected DLL name must match the game DLL name (" + Path.GetFileName(_targetDllPath) + ").", "Mismatch", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(this, "Selected DLL name must match the game DLL name.", "Mismatch", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             _dllBox.Focus();
-            _dllBox.BackColor = Theme.Warning;
             return;
         }
         var ss = _steamSettingsPath;
@@ -152,12 +157,7 @@ public class ApplyChangesForm : Form
         if (File.Exists(_targetDllPath))
         {
             var backup = _targetDllPath + ".bak";
-            if (!File.Exists(backup))
-            {
-                try { File.Copy(_targetDllPath, backup); }
-                catch { MessageBox.Show(this, "Failed to back up original DLL.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); return; }
-            }
-            if (!File.Exists(backup)) { MessageBox.Show(this, "Backup missing; aborting.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); return; }
+            if (!File.Exists(backup)) File.Copy(_targetDllPath, backup);
         }
 
         CopyDirectory(ss, Path.Combine(game.Directory, "steam_settings"));
@@ -174,18 +174,18 @@ public class ApplyChangesForm : Form
         var game = AppState.CurrentGame;
         if (string.IsNullOrWhiteSpace(game.Directory) || !Directory.Exists(game.Directory)) return;
         var backup = _targetDllPath + ".bak";
-        if (File.Exists(backup))
-        {
-            File.Copy(backup, _targetDllPath, true);
-        }
+        if (File.Exists(backup)) File.Copy(backup, _targetDllPath, true);
         var ssTarget = Path.Combine(game.Directory, "steam_settings");
-        if (Directory.Exists(ssTarget))
-        {
-            Directory.Delete(ssTarget, true);
-        }
+        if (Directory.Exists(ssTarget)) Directory.Delete(ssTarget, true);
         _applyBtn.Enabled = true;
         _undoBtn.Enabled = false;
         MessageBox.Show(this, "Undo completed.", "Done", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    private static Image LoadImage(string name)
+    {
+        try { using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(name); if (stream != null) { using var img = Image.FromStream(stream); return new Bitmap(img); } } catch { }
+        return SystemIcons.Application.ToBitmap();
     }
 
     private static void CopyDirectory(string source, string target)
@@ -196,17 +196,16 @@ public class ApplyChangesForm : Form
         foreach (var dir in Directory.GetDirectories(source))
             CopyDirectory(dir, Path.Combine(target, Path.GetFileName(dir)));
     }
-
-    private static Image LoadImage(string name)
-    {
-        try
-        {
-            using Stream? stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
-            if (stream != null) return Image.FromStream(stream);
-        }
-        catch { }
-        return SystemIcons.Application.ToBitmap();
-    }
 }
+
+
+
+
+
+
+
+
+
+
 
 
