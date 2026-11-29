@@ -16,8 +16,8 @@ public class ApplyChangesForm : Form
     private readonly ModernButton _browseSsBtn = new() { Text = "Browse", Size = new Size(90, 27), IsPrimary = false };
     private readonly ModernButton _browseDllBtn = new() { Text = "Browse", Size = new Size(90, 27), IsPrimary = false };
     private readonly ModernButton _browseTargetBtn = new() { Text = "Browse", Size = new Size(90, 27), IsPrimary = false };
-    private readonly ModernButton _applyBtn = new() { Text = "Copy", Size = new Size(120, 44), IsPrimary = false };
-    private readonly ModernButton _undoBtn = new() { Text = "Undo", Size = new Size(120, 44), IsPrimary = false, Enabled = false };
+    private readonly ModernButton _applyBtn = new() { Text = "Copy", Size = new Size(120, 44), IsPrimary = false, ButtonImage = LoadImage("GBE_Fork_Manager.copy.png"), ImageSize = 28 };
+    private readonly ModernButton _undoBtn = new() { Text = "Undo", Size = new Size(120, 44), IsPrimary = false, Enabled = false, ButtonImage = LoadImage("GBE_Fork_Manager.undo.png"), ImageSize = 28 };
     private string _steamSettingsPath = string.Empty;
     private string _dllPath = string.Empty;
     private string _targetDllPath = string.Empty;
@@ -197,6 +197,8 @@ public class ApplyChangesForm : Form
             CopyDirectory(dir, Path.Combine(target, Path.GetFileName(dir)));
     }
 }
+
+
 
 
 

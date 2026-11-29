@@ -1,5 +1,6 @@
 ﻿using System.Text.Json;
 using GBE_Fork_Manager.Models;
+
 namespace GBE_Fork_Manager.Services;
 
 public static class FileSystemService
@@ -94,7 +95,8 @@ public static class SteamDbSearchService
                 {
                     var name = item.TryGetProperty("name", out var n) ? n.GetString() ?? "" : "";
                     var id = item.TryGetProperty("id", out var i) ? i.GetInt32().ToString() : "";
-                    if (!string.IsNullOrEmpty(id)) results.Add(new SteamDbResult { Name = name, AppId = id });
+                    var img = item.TryGetProperty("tiny_image", out var t) ? t.GetString() ?? "" : "";
+                    if (!string.IsNullOrEmpty(id)) results.Add(new SteamDbResult { Name = name, AppId = id, ImageUrl = img });
                 }
             }
         }
@@ -124,5 +126,3 @@ public static class SteamDbSearchService
         return null;
     }
 }
-
-
