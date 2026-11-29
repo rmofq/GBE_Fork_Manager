@@ -43,12 +43,4 @@ public class AboutForm : Form
     }
 }
 
-public class ApplyChangesForm : Form
-{
-    public ApplyChangesForm()
-    {
-        BackColor = Theme.Background;
-        var title = new Label { Text = "Apply Changes", Font = Theme.TitleFont, ForeColor = Theme.PrimaryText, AutoSize = true, Location = new Point(24, 20) };
-        Controls.Add(title);
-    }
-}
+

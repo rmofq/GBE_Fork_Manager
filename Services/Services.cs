@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+﻿using System.Text.Json;
 using GBE_Fork_Manager.Models;
 namespace GBE_Fork_Manager.Services;
 
@@ -75,30 +75,30 @@ public static class HistoryService
     public static void Clear() { }
 }
 
-public static class GeneratorService
+public static class SteamDbSearchService
 {
-    public static bool Validate(string path) => !string.IsNullOrWhiteSpace(path) && File.Exists(path);
+    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15) };
 
-    public static async Task<int> RunAsync(string exePath, string appId, Action<string> onOutput, Action<string> onError, CancellationToken ct = default)
+    public static async Task<List<SteamDbResult>> SearchAsync(string term, CancellationToken ct = default)
     {
-        var psi = new ProcessStartInfo
+        var results = new List<SteamDbResult>();
+        if (string.IsNullOrWhiteSpace(term)) return results;
+        try
         {
-            FileName = exePath,
-            WorkingDirectory = Path.GetDirectoryName(exePath) ?? string.Empty,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            UseShellExecute = false,
-            CreateNoWindow = false
-        };
-        psi.ArgumentList.Add(appId);
-        using var proc = new Process { StartInfo = psi };
-        proc.OutputDataReceived += (s, e) => { if (e.Data != null) onOutput(e.Data); };
-        proc.ErrorDataReceived += (s, e) => { if (e.Data != null) onError(e.Data); };
-        proc.Start();
-        proc.BeginOutputReadLine();
-        proc.BeginErrorReadLine();
-        await proc.WaitForExitAsync(ct);
-        return proc.ExitCode;
+            var url = $"https://store.steampowered.com/api/storesearch/?term={Uri.EscapeDataString(term)}&l=english&cc=US";
+            var json = await Http.GetStringAsync(url, ct);
+            using var doc = JsonDocument.Parse(json);
+            if (doc.RootElement.TryGetProperty("items", out var items))
+            {
+                foreach (var item in items.EnumerateArray())
+                {
+                    var name = item.TryGetProperty("name", out var n) ? n.GetString() ?? "" : "";
+                    var id = item.TryGetProperty("id", out var i) ? i.GetInt32().ToString() : "";
+                    if (!string.IsNullOrEmpty(id)) results.Add(new SteamDbResult { Name = name, AppId = id });
+                }
+            }
+        }
+        catch { }
+        return results;
     }
 }
-

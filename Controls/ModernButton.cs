@@ -1,10 +1,13 @@
 ﻿using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.Windows.Forms;
+
+using GBE_Fork_Manager;
 
 namespace GBE_Fork_Manager.Controls;
 
-public class ModernButton : Control
+public class ModernButton : Control, IButtonControl
 {
     public string Text { get; set; } = string.Empty;
     public Color FillColor { get; set; } = Theme.Accent;
@@ -15,6 +18,9 @@ public class ModernButton : Control
     public bool IsPrimary { get; set; } = true;
     public ContentAlignment TextAlign { get; set; } = ContentAlignment.MiddleCenter;
     public int PaddingLeft { get; set; } = 0;
+    public Image? ButtonImage { get; set; }
+    public int ImageSize { get; set; } = 20;
+    public DialogResult DialogResult { get; set; } = DialogResult.None;
 
     private bool _hover;
     private bool _pressed;
@@ -27,6 +33,9 @@ public class ModernButton : Control
         Size = new Size(120, 36);
         Cursor = Cursors.Hand;
     }
+
+    public void NotifyDefault(bool value) { }
+    public void PerformClick() { OnClick(EventArgs.Empty); }
 
     protected override void OnMouseEnter(EventArgs e) { _hover = true; Invalidate(); base.OnMouseEnter(e); }
     protected override void OnMouseLeave(EventArgs e) { _hover = false; _pressed = false; Invalidate(); base.OnMouseLeave(e); }
@@ -50,8 +59,30 @@ public class ModernButton : Control
             using var pen = new Pen(Theme.Border, 1);
             e.Graphics.DrawPath(pen, path);
         }
-        var flags = TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter;
-        TextRenderer.DrawText(e.Graphics, Text, Theme.BodyFont, rect, TextColor, flags);
+
+        int imgOffset = 8;
+        if (ButtonImage != null)
+        {
+            float scale = Math.Min(28f / ButtonImage.Width, 28f / ButtonImage.Height);
+            int iw = (int)(ButtonImage.Width * scale);
+            int ih = (int)(ButtonImage.Height * scale);
+            int ix = 8;
+            int iy = (Height - ih) / 2;
+            using var ia = new ImageAttributes();
+            ia.SetWrapMode(WrapMode.TileFlipXY);
+            var dest = new Rectangle(ix, iy, iw, ih);
+            e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            e.Graphics.DrawImage(ButtonImage, dest, 0, 0, ButtonImage.Width, ButtonImage.Height, GraphicsUnit.Pixel, ia);
+            imgOffset = ix + iw + 6;
+        }
+
+        var flags = TextFormatFlags.VerticalCenter;
+        if (TextAlign == ContentAlignment.MiddleLeft) flags |= TextFormatFlags.Left;
+        else flags |= TextFormatFlags.HorizontalCenter;
+        var textRect = new Rectangle(rect.X + imgOffset, rect.Y, rect.Width - imgOffset - 4, rect.Height);
+        TextRenderer.DrawText(e.Graphics, Text, Theme.BodyFont, textRect, TextColor, flags);
     }
 
     private static GraphicsPath RoundedRect(Rectangle r, int radius)
@@ -66,3 +97,4 @@ public class ModernButton : Control
         return path;
     }
 }
+

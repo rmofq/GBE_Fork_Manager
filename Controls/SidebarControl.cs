@@ -47,7 +47,7 @@ public class SidebarControl : UserControl
         };
         Controls.Add(subtitle);
 
-        string[] nav = { "Dashboard", "Game Configuration", "Generator", "History", "Settings", "About" };
+        string[] nav = { "Dashboard", "Game Configuration", "Generator", "Apply Changes", "History", "Settings", "About" };
         int y = 84;
         foreach (var n in nav)
         {
@@ -106,3 +106,4 @@ public class SidebarControl : UserControl
 
     public void Select(string key) => SetActive(key);
 }
+
