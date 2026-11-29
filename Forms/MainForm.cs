@@ -99,7 +99,7 @@ public class MainForm : Form
             normal.Activate();
             normal.BringToFront();
             Application.DoEvents();
-            Thread.Sleep(2000);
+            Thread.Sleep(5000);
             using (var bmp = new Bitmap(normal.Width, normal.Height))
             {
                 using (var g = Graphics.FromImage(bmp)) g.CopyFromScreen(normal.Location, Point.Empty, new Size(normal.Width, normal.Height));
@@ -116,7 +116,7 @@ public class MainForm : Form
             single.Activate();
             single.BringToFront();
             Application.DoEvents();
-            Thread.Sleep(2000);
+            Thread.Sleep(5000);
             using (var bmp = new Bitmap(single.Width, single.Height))
             {
                 using (var g = Graphics.FromImage(bmp)) g.CopyFromScreen(single.Location, Point.Empty, new Size(single.Width, single.Height));
@@ -144,3 +144,4 @@ public class MainForm : Form
         catch { }
     }
 }
+
