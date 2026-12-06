@@ -94,28 +94,23 @@ public class GeneratorForm : Form
         _cancelBtn.Enabled = true;
         _logBox.Clear();
 
-        if (string.IsNullOrWhiteSpace(game.AppId))
-        {
-            MessageBox.Show(this, "Steam App ID is required. Select a game DLL first.", "Missing App ID", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            AppState.Navigate("Game Configuration");
-            _genBtn.Enabled = true;
-            _cancelBtn.Enabled = false;
-            return;
-        }
-        if (!GeneratorService.Validate(AppState.GeneratorPath))
-        {
-            MessageBox.Show(this, "Generator executable not configured or missing. Set it in Settings.", "Missing Generator", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            AppState.Navigate("Settings");
-            _genBtn.Enabled = true;
-            _cancelBtn.Enabled = false;
-            return;
-        }
-
-        AppendLog($"Starting generation for {game.GameName} ({game.AppId})...");
         _cts = new CancellationTokenSource();
         try
         {
             var result = await GenerationOrchestrator.RunAsync(game, AppState.GeneratorPath, () => _logBox.Text, AppendLog, l => AppendLog("[ERR] " + l), _cts.Token);
+            if (result.Status == "MissingAppId")
+            {
+                MessageBox.Show(this, "Steam App ID is required. Select a game DLL first.", "Missing App ID", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                AppState.Navigate("Game Configuration");
+                return;
+            }
+            if (result.Status == "MissingGenerator")
+            {
+                MessageBox.Show(this, "Generator executable not configured or missing. Set it in Settings.", "Missing Generator", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                AppState.Navigate("Settings");
+                return;
+            }
+
             AppendLog($"Process exited with code {result.ExitCode}.");
             _outputLabel.Text = "Output: " + result.OutputDirectory;
             if (result.Status == "Success")

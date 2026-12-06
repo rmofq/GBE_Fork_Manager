@@ -1,5 +1,4 @@
-﻿using System.IO;
-using System.Net.Http;
+using System.IO;
 using System.Windows.Forms;
 using GBE_Fork_Manager.Controls;
 using GBE_Fork_Manager.Models;
@@ -18,7 +17,6 @@ public class SteamDbSearchDialog : Form
     private readonly List<SteamDbResult> _results = new();
     private SteamDbResult? _selected;
     private SteamDbResult? _singleResult;
-    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15) };
 
     public SteamDbSearchDialog(string initialTerm) : this(null, initialTerm) { }
 

@@ -7,7 +7,8 @@
 - [x] P1: Moved `SteamDbSearchDialog.LoadImageAsync` into `ImageDownloadService`.
 - [x] P1: Split `GeneratorForm` orchestration into `GenerationOrchestrator`.
 - [x] Removed dead files: `Forms/OtherForms.cs`, `diag3.txt`.
-- [x] Added smoke-test project `Tests/` (xUnit) with 2 passing tests; excluded from main build via csproj.
+- [x] Added xUnit test project `Tests/`, excluded from the application compile by `GBE_Fork_Manager.csproj`.
+- [x] Expanded coverage to 9 passing tests across FileSystemService, GameDetectionService, and GenerationOrchestrator.
 - [x] Documentation: AGENTS, ARCHITECTURE, MODULE_OWNERSHIP, DEPENDENCIES, MULTI_AGENT_READINESS.
 
 ## Pending
@@ -16,4 +17,5 @@
 - [ ] Merge coordination with `fix-layout-and-capture` / `restore-and-improve` branches.
 
 ## Validation
-- Build: `dotnet build GBE_Fork_Manager.csproj` → 0 errors.
+- Build: `dotnet build GBE_Fork_Manager.csproj` → 0 warnings, 0 errors.
+- Tests: `dotnet test Tests/GBE_Fork_Manager.Tests.csproj` → 9 passed, 0 failed.
