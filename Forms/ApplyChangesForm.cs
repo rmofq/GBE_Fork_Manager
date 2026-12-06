@@ -3,6 +3,7 @@ using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
 using GBE_Fork_Manager.Controls;
+using GBE_Fork_Manager.Services;
 
 using GBE_Fork_Manager;
 
@@ -154,13 +155,9 @@ public class ApplyChangesForm : Form
             return;
         }
 
-        if (File.Exists(_targetDllPath))
-        {
-            var backup = _targetDllPath + ".bak";
-            if (!File.Exists(backup)) File.Copy(_targetDllPath, backup);
-        }
+        FileOperationService.BackupFile(_targetDllPath);
 
-        CopyDirectory(ss, Path.Combine(game.Directory, "steam_settings"));
+        FileOperationService.CopyDirectory(ss, Path.Combine(game.Directory, "steam_settings"));
         var targetDll = Path.Combine(game.Directory, Path.GetFileName(_dllPath));
         File.Copy(_dllPath, targetDll, true);
 
@@ -187,16 +184,9 @@ public class ApplyChangesForm : Form
         try { using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(name); if (stream != null) { using var img = Image.FromStream(stream); return new Bitmap(img); } } catch { }
         return SystemIcons.Application.ToBitmap();
     }
-
-    private static void CopyDirectory(string source, string target)
-    {
-        Directory.CreateDirectory(target);
-        foreach (var file in Directory.GetFiles(source))
-            File.Copy(file, Path.Combine(target, Path.GetFileName(file)), true);
-        foreach (var dir in Directory.GetDirectories(source))
-            CopyDirectory(dir, Path.Combine(target, Path.GetFileName(dir)));
-    }
 }
+
+
 
 
 

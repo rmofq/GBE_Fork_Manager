@@ -37,19 +37,14 @@ public class MainForm : Form
 
     private void RegisterPages()
     {
-        _pages["Dashboard"] = new DashboardForm();
-        _pages["Game Configuration"] = new GameConfigurationForm();
-        _pages["Generator"] = new GeneratorForm();
-        _pages["Apply Changes"] = new ApplyChangesForm();
-        _pages["History"] = new HistoryForm();
-        _pages["Settings"] = new SettingsForm();
-        _pages["About"] = new AboutForm();
-        foreach (var p in _pages.Values)
+        foreach (var (key, factory) in PageCatalog.Pages)
         {
-            p.TopLevel = false;
-            p.FormBorderStyle = FormBorderStyle.None;
-            p.Dock = DockStyle.Fill;
-            p.BackColor = Theme.Background;
+            var page = factory();
+            _pages[key] = page;
+            page.TopLevel = false;
+            page.FormBorderStyle = FormBorderStyle.None;
+            page.Dock = DockStyle.Fill;
+            page.BackColor = Theme.Background;
         }
     }
 

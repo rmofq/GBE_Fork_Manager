@@ -1,5 +1,14 @@
 ﻿# Changelog
 
+## [1.0.16] - 2026-12-06
+
+- Refactor: split `Services/Services.cs` into per-responsibility service files.
+- Refactor: extract `PageCatalog` from `MainForm`.
+- Refactor: move file-copy and image-download helpers into services.
+- Refactor: extract `GenerationOrchestrator` from `GeneratorForm`.
+- Add smoke-test project (xUnit) with 2 passing tests.
+- Add architecture, ownership, dependencies, and multi-agent readiness docs.
+
 ## [1.0.15] - 2026-11-28
 
 - Apply Changes tab refinements and image buttons.

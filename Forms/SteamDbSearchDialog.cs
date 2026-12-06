@@ -133,15 +133,7 @@ public class SteamDbSearchDialog : Form
 
     private async Task LoadImageAsync(PictureBox pic, string url)
     {
-        if (string.IsNullOrWhiteSpace(url)) return;
-        try
-        {
-            var bytes = await Http.GetByteArrayAsync(url);
-            using var ms = new MemoryStream(bytes);
-            var img = Image.FromStream(ms);
-            pic.Image = new Bitmap(img);
-        }
-        catch { pic.BackColor = Theme.Accent; }
+        await ImageDownloadService.LoadIntoAsync(pic, url);
     }
 
     private void SelectCard(SteamDbResult r)
