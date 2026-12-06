@@ -9,7 +9,7 @@
 ## Integration Contracts
 - `AppState.CurrentGame: GameInfo` — shared mutable game state; navigation target.
 - `AppState.GeneratorPath`, `AppState.Settings`.
-- `AppState.Navigate(string page)` — event-based navigation.
+- `AppState.Navigate(string page)` raises `NavigateRequested`; currently no source subscriber is wired, while `MainForm` routes sidebar navigation directly.
 - Service public static methods must keep signatures (backward compat).
 
 ## External

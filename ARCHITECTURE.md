@@ -1,7 +1,7 @@
 # ARCHITECTURE.md
 
 ## Overview
-Single-project WinForms app. Entry point `Program.Main` → `MainForm`. Navigation is page-based: `MainForm` hosts a content panel and swaps child forms registered in `PageCatalog`.
+WinForms application project with a separate xUnit test project. Entry point `Program.Main` → `MainForm`. Navigation is page-based: `MainForm` hosts a content panel and swaps child forms registered in root-level `PageCatalog.cs`.
 
 ## Layers
 - **Shell**: `MainForm`, `SidebarControl`, `PageCatalog`.
@@ -13,7 +13,7 @@ Single-project WinForms app. Entry point `Program.Main` → `MainForm`. Navigati
 
 ## Data Flow
 1. User selects game DLL → `GameConfigurationForm` → `FileSystemService`/`GameDetectionService` → `SteamDbSearchService.LookupAsync` → confirmation dialog.
-2. User runs generator → `GeneratorForm` → `GeneratorService.RunAsync` (ConPTY) → output parsed → `HistoryService.Add`.
+2. User runs generator → `GeneratorForm` → `GenerationOrchestrator` → `GeneratorService.RunAsync` (ConPTY) → output recorded → `HistoryService.Add`.
 3. User applies changes → `ApplyChangesForm` → `FileOperationService` copies steam_settings + DLL.
 
 ## Dependencies
@@ -21,4 +21,4 @@ Single-project WinForms app. Entry point `Program.Main` → `MainForm`. Navigati
 - External: Steam store search API (HTTP), `generate_emu_config.exe` (external binary).
 
 ## Key Shared Files
-`MainForm.cs`, `AppState.cs`, `Theme.cs`, `PageCatalog.cs`, csproj. Owned by Orchestrator.
+`Forms/MainForm.cs`, `AppState.cs`, `Theme.cs`, root-level `PageCatalog.cs`, and `GBE_Fork_Manager.csproj`. Owned by Orchestrator.

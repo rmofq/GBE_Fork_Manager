@@ -1,5 +1,4 @@
 ﻿using System.IO;
-using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
 using GBE_Fork_Manager.Controls;
@@ -109,7 +108,8 @@ public class ApplyChangesForm : Form
 
     private void BrowseSteamSettings()
     {
-        using var fbd = new FolderBrowserDialog { Description = "Select steam_settings folder", SelectedPath = Directory.Exists(_steamSettingsPath) ? _steamSettingsPath : null };
+        var selectedPath = _steamSettingsPath ?? string.Empty;
+        using var fbd = new FolderBrowserDialog { Description = "Select steam_settings folder", SelectedPath = Directory.Exists(selectedPath) ? selectedPath : string.Empty };
         if (fbd.ShowDialog(this) == DialogResult.OK) { _steamSettingsPath = fbd.SelectedPath; _steamSettingsBox.Text = Path.GetFileName(fbd.SelectedPath); }
     }
 

@@ -3,13 +3,14 @@
 Global instructions for AI coding agents working on `GBE_Fork_Manager`.
 
 ## Project
-Windows Forms desktop app (.NET 8, `net8.0-windows`), C#, single project `GBE_Fork_Manager.csproj`. No test infrastructure.
+Windows Forms desktop app (.NET 8, `net8.0-windows`) in `GBE_Fork_Manager.csproj`, with an xUnit test project at `Tests/GBE_Fork_Manager.Tests.csproj`.
 
 ## Build
 ```
 dotnet build GBE_Fork_Manager.csproj
+dotnet test Tests/GBE_Fork_Manager.Tests.csproj
 ```
-Must succeed with 0 errors before any change is considered complete.
+Both commands must succeed before a change is considered complete. The test project currently contains smoke/unit tests; coverage remains limited.
 
 ## Coding Standards
 - Preserve existing behavior; no business-logic changes during refactoring.
@@ -20,7 +21,7 @@ Must succeed with 0 errors before any change is considered complete.
 - Keep `Theme` as the single source of colors/fonts.
 
 ## Agent Ownership
-- Shared files (`MainForm.cs`, `AppState.cs`, `Theme.cs`, `PageCatalog.cs`, csproj) are owned by the Orchestrator. Other agents must not edit them; request changes via the orchestrator.
+- Shared files (`Forms/MainForm.cs`, `AppState.cs`, `Theme.cs`, `PageCatalog.cs`, `GBE_Fork_Manager.csproj`) are owned by the Orchestrator. Other agents must not edit them; request changes via the orchestrator.
 - Each service file under `Services/` has a single owner.
 - Each form under `Forms/` has a single owner, except `MainForm`.
 

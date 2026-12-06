@@ -9,7 +9,7 @@ namespace GBE_Fork_Manager.Controls;
 
 public class ModernButton : Control, IButtonControl
 {
-    public string Text { get; set; } = string.Empty;
+    public new string Text { get; set; } = string.Empty;
     public Color FillColor { get; set; } = Theme.Accent;
     public Color HoverColor { get; set; } = Color.FromArgb(90, 150, 255);
     public Color PressedColor { get; set; } = Color.FromArgb(60, 120, 230);
