@@ -6,6 +6,7 @@
 - Tests: expand xUnit coverage for file-system validation, game detection, and generation preflight.
 - Fix: centralize generator input validation and remove unused/duplicate declarations.
 - Docs: add the repository contribution workflow and correct ownership, architecture, and test guidance.
+- Workflow: document changelog review for every PR and automatic squash merging after required checks pass.
 
 ## [1.0.16] - 2026-12-06
 

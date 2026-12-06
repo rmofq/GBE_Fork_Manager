@@ -32,7 +32,7 @@
    git switch -c <type>/<descriptive-name>
    ```
 
-4. Keep changes focused and follow `AGENTS.md` and existing module ownership. Update `CHANGELOG.md` and version metadata when the change warrants it.
+4. Keep changes focused and follow `AGENTS.md` and existing module ownership. Assess `CHANGELOG.md` for every PR; add an `Unreleased` entry for meaningful user-facing, behavior, test, tooling, or workflow changes. If no entry is appropriate, explain why in the PR description. Change version metadata only for an approved release.
 5. Run validation before requesting review:
 
    ```sh
@@ -48,7 +48,13 @@
    gh pr create --base main --head <branch> --title "<PR title>" --body "<PR description>"
    ```
 
-8. Review the diff and CI results, address requested changes, and merge only when approved. Use squash merging. After merge, update local `main` with `git pull --ff-only origin main` and verify the working tree.
+8. Review the diff and CI results, address requested changes, and obtain any required approval. Once ready and required checks pass, enable automatic squash merging:
+
+   ```sh
+   gh pr merge <PR_NUMBER> --auto --squash
+   ```
+
+   Do not bypass failed or pending requirements. If auto-merge prerequisites are unavailable, leave the PR open and report the blocker. After GitHub reports the PR merged, update local `main` with `git pull --ff-only origin main` and verify the working tree.
 
 ## Build and Release
 
@@ -58,6 +64,12 @@
 - Version: update version metadata only when the change is part of an approved release. No project-file version property or automated versioning command is currently documented.
 - Publish: no current publish command is documented. Verify the maintained packaging procedure before publishing; do not overwrite the existing `Release/` artifacts without confirming the intended output.
 - The changelog records a historical standalone Windows x64 output, but it does not specify the exact publish flags or asset-upload procedure.
+
+## Auto-Merge Requirements
+
+- GitHub repository setting **Allow auto-merge** must be enabled.
+- Configure a ruleset or branch protection for `main` that requires a pull request and meaningful CI checks before merge. Because this repository's `main` branch is currently unprotected, `--auto` could merge immediately if no requirements are configured.
+- Do not enable auto-merge on a PR until the required build/test checks have completed successfully and any required approval is present. Do not bypass protections to force a merge.
 
 ## Completion Report
 
