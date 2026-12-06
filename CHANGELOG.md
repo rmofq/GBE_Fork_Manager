@@ -1,5 +1,12 @@
 ﻿# Changelog
 
+## [Unreleased]
+
+- Audit: add reproducible Git contention analysis and document AppState, model, screenshot-capture, and multi-agent dependencies.
+- Tests: expand xUnit coverage for file-system validation, game detection, and generation preflight.
+- Fix: centralize generator input validation and remove unused/duplicate declarations.
+- Docs: add the repository contribution workflow and correct ownership, architecture, and test guidance.
+
 ## [1.0.16] - 2026-12-06
 
 - Refactor: split `Services/Services.cs` into per-responsibility service files.
