@@ -90,32 +90,35 @@ public class GeneratorForm : Form
     private async Task GenerateAsync()
     {
         var game = AppState.CurrentGame;
+        _genBtn.Enabled = false;
+        _cancelBtn.Enabled = true;
+        _logBox.Clear();
+
         if (string.IsNullOrWhiteSpace(game.AppId))
         {
             MessageBox.Show(this, "Steam App ID is required. Select a game DLL first.", "Missing App ID", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             AppState.Navigate("Game Configuration");
+            _genBtn.Enabled = true;
+            _cancelBtn.Enabled = false;
             return;
         }
         if (!GeneratorService.Validate(AppState.GeneratorPath))
         {
             MessageBox.Show(this, "Generator executable not configured or missing. Set it in Settings.", "Missing Generator", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             AppState.Navigate("Settings");
+            _genBtn.Enabled = true;
+            _cancelBtn.Enabled = false;
             return;
         }
-        _genBtn.Enabled = false;
-        _cancelBtn.Enabled = true;
-        _logBox.Clear();
+
         AppendLog($"Starting generation for {game.GameName} ({game.AppId})...");
-        var cts = new CancellationTokenSource();
+        _cts = new CancellationTokenSource();
         try
         {
-            int exit = await GeneratorService.RunAsync(AppState.GeneratorPath, game.AppId, AppendLog, l => AppendLog("[ERR] " + l), cts.Token);
-            AppendLog($"Process exited with code {exit}.");
-            var status = exit == 0 ? "Success" : "Failed";
-            var outDir = Path.Combine(Path.GetDirectoryName(AppState.GeneratorPath) ?? "", "output", game.AppId);
-            _outputLabel.Text = "Output: " + outDir;
-            HistoryService.Add(new OperationHistory { GameName = game.GameName, AppId = game.AppId, Date = DateTime.Now, Status = status, OutputDirectory = outDir, Log = _logBox.Text });
-            if (exit == 0)
+            var result = await GenerationOrchestrator.RunAsync(game, AppState.GeneratorPath, () => _logBox.Text, AppendLog, l => AppendLog("[ERR] " + l), _cts.Token);
+            AppendLog($"Process exited with code {result.ExitCode}.");
+            _outputLabel.Text = "Output: " + result.OutputDirectory;
+            if (result.Status == "Success")
             {
                 MessageBox.Show(this, "Configuration Successful", "Done", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 AppState.Navigate("Apply Changes");
@@ -127,6 +130,7 @@ public class GeneratorForm : Form
         }
         finally
         {
+            _cts = null;
             _genBtn.Enabled = true;
             _cancelBtn.Enabled = false;
         }

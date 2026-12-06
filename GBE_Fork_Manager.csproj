@@ -17,5 +17,9 @@
     <EmbeddedResource Include="Resources\JetBrainsMono-Regular.ttf" LogicalName="GBE_Fork_Manager.JetBrainsMono-Regular.ttf" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Remove="Tests\**\*.cs" />
+  </ItemGroup>
+
 </Project>
 
