@@ -7,6 +7,7 @@
 - Fix: centralize generator input validation and remove unused/duplicate declarations.
 - Docs: add the repository contribution workflow and correct ownership, architecture, and test guidance.
 - Workflow: require changelog review for every PR and document automatic squash merging after local validation and review.
+- Docs: reference the shared local workflow template from the project contributor guide.
 
 ## [1.0.16] - 2026-12-06
 

@@ -1,5 +1,9 @@
 # Contributing
 
+## Shared Workflow Source
+
+For work in this local workspace, use the shared baseline at `../GITHUB_FLOW_TEMPLATE.md` and follow this project-specific adaptation. Project commands and constraints below refine the template. The shared template is outside this repository, so this guide remains self-contained for other contributors; keep it synchronized when the template's workflow changes.
+
 ## Repository
 
 - GitHub repository: `rmofq/GBE_Fork_Manager`
@@ -54,7 +58,7 @@
    gh pr merge <PR_NUMBER> --auto --squash
    ```
 
-   Do not bypass failed or pending requirements. If no checks are configured, GitHub may merge immediately when this command is run, so run it only after review and local validation. After GitHub reports the PR merged, update local `main` with `git pull --ff-only origin main` and verify the working tree.
+   Do not bypass failed or pending requirements. With no required checks, GitHub may merge immediately or reject auto-merge because the PR is already clean; configure a required check if deferred merging is desired. Run the command only after review and local validation. After GitHub reports the PR merged, update local `main` with `git pull --ff-only origin main` and verify the working tree.
 
 ## Build and Release
 
@@ -68,7 +72,7 @@
 ## Auto-Merge Requirements
 
 - GitHub repository setting **Allow auto-merge** must be enabled.
-- This repository currently has no `.github/workflows` CI checks and `main` is unprotected. GitHub therefore may merge immediately when auto-merge is enabled; run the documented local build/tests and review the PR before invoking the command.
+- This repository currently has no `.github/workflows` CI checks and `main` is unprotected. GitHub may merge a clean PR immediately or reject queuing auto-merge when no requirements remain. Run the documented local build/tests and review the PR before invoking the command; add required CI checks for a deferred automatic merge.
 - Branch protection and CI are optional safeguards for this personal project. Add them if GitHub-enforced pull-request or status-check gates are desired; do not configure nonexistent checks as required.
 
 ## Completion Report
