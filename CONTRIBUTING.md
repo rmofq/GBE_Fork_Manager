@@ -48,13 +48,13 @@
    gh pr create --base main --head <branch> --title "<PR title>" --body "<PR description>"
    ```
 
-8. Review the diff and CI results, address requested changes, and obtain any required approval. Once ready and required checks pass, enable automatic squash merging:
+8. Review the diff and CI results, address requested changes, and obtain any required approval. Run the local build and tests. Only after the PR is intentionally ready, enable automatic squash merging:
 
    ```sh
    gh pr merge <PR_NUMBER> --auto --squash
    ```
 
-   Do not bypass failed or pending requirements. If auto-merge prerequisites are unavailable, leave the PR open and report the blocker. After GitHub reports the PR merged, update local `main` with `git pull --ff-only origin main` and verify the working tree.
+   Do not bypass failed or pending requirements. If no checks are configured, GitHub may merge immediately when this command is run, so run it only after review and local validation. After GitHub reports the PR merged, update local `main` with `git pull --ff-only origin main` and verify the working tree.
 
 ## Build and Release
 
@@ -68,8 +68,8 @@
 ## Auto-Merge Requirements
 
 - GitHub repository setting **Allow auto-merge** must be enabled.
-- Configure a ruleset or branch protection for `main` that requires a pull request and meaningful CI checks before merge. Because this repository's `main` branch is currently unprotected, `--auto` could merge immediately if no requirements are configured.
-- Do not enable auto-merge on a PR until the required build/test checks have completed successfully and any required approval is present. Do not bypass protections to force a merge.
+- This repository currently has no `.github/workflows` CI checks and `main` is unprotected. GitHub therefore may merge immediately when auto-merge is enabled; run the documented local build/tests and review the PR before invoking the command.
+- Branch protection and CI are optional safeguards for this personal project. Add them if GitHub-enforced pull-request or status-check gates are desired; do not configure nonexistent checks as required.
 
 ## Completion Report
 
