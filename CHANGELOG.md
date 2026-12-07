@@ -2,12 +2,16 @@
 
 ## [Unreleased]
 
+## [1.0.17] - 2026-12-07
+
 - Audit: add reproducible Git contention analysis and document AppState, model, screenshot-capture, and multi-agent dependencies.
 - Tests: expand xUnit coverage for file-system validation, game detection, and generation preflight.
 - Fix: centralize generator input validation and remove unused/duplicate declarations.
 - Docs: add the repository contribution workflow and correct ownership, architecture, and test guidance.
 - Workflow: require changelog review for every PR and document automatic squash merging after local validation and review.
 - Docs: reference the shared local workflow template from the project contributor guide.
+- Docs: add README with setup, generator workflow, limitations, and release download/build guidance.
+- Release: publish a self-contained Windows x64 executable.
 
 ## [1.0.16] - 2026-12-06
 
